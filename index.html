@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Login | Chiroyli Kirish Sahifasi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Background Animation -->
+        <div class="bg-animation">
+            <div class="circle circle-1"></div>
+            <div class="circle circle-2"></div>
+            <div class="circle circle-3"></div>
+            <div class="circle circle-4"></div>
+            <div class="circle circle-5"></div>
+        </div>
+
+        <!-- Main Card -->
+        <div class="login-card">
+            <!-- Decorative Side -->
+            <div class="login-decoration">
+                <div class="decoration-content">
+                    <div class="logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h2>Welcome<span>Back</span></h2>
+                    </div>
+                    <div class="decoration-text">
+                        <h3>Xush kelibsiz!</h3>
+                        <p>Tizimga kiring va barcha imkoniyatlardan foydalaning</p>
+                    </div>
+                    <div class="decoration-features">
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Xavfsiz tizim</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-lock"></i>
+                            <span>Shifrlangan ma'lumotlar</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-headset"></i>
+                            <span>24/7 Qo'llab-quvvatlash</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="decoration-image">
+                    <i class="fas fa-rocket"></i>
+                </div>
+            </div>
+
+            <!-- Form Side -->
+            <div class="login-form">
+                <!-- Tab Headers -->
+                <div class="form-tabs">
+                    <button class="tab-btn active" data-tab="login">
+                        <i class="fas fa-sign-in-alt"></i> Kirish
+                    </button>
+                    <button class="tab-btn" data-tab="register">
+                        <i class="fas fa-user-plus"></i> Ro'yxatdan o'tish
+                    </button>
+                    <button class="tab-btn" data-tab="forgot">
+                        <i class="fas fa-key"></i> Parolni tiklash
+                    </button>
+                </div>
+
+                <!-- Login Form -->
+                <div class="form-panel active" id="loginPanel">
+                    <h3>Hisobingizga kiring</h3>
+                    <p class="form-subtitle">Email yoki username orqali tizimga kiring</p>
+                    
+                    <form id="loginForm">
+                        <div class="input-group">
+                            <div class="input-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <input type="text" id="loginEmail" placeholder="Email yoki Username" required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <div class="input-icon">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <input type="password" id="loginPassword" placeholder="Parol" required>
+                            <button type="button" class="toggle-password" onclick="togglePassword('loginPassword')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="form-options">
+                            <label class="checkbox">
+                                <input type="checkbox" id="rememberMe">
+                                <span class="checkmark"></span>
+                                Meni eslab qol
+                            </label>
+                            <a href="#" class="forgot-link" onclick="switchTab('forgot')">Parolni unutdingizmi?</a>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">
+                            <span>Kirish</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </form>
+                    
+                    <div class="social-login">
+                        <p>yoki boshqa usulda kiring</p>
+                        <div class="social-icons">
+                            <button class="social-btn google">
+                                <i class="fab fa-google"></i>
+                            </button>
+                            <button class="social-btn facebook">
+                                <i class="fab fa-facebook-f"></i>
+                            </button>
+                            <button class="social-btn apple">
+                                <i class="fab fa-apple"></i>
+                            </button>
+                            <button class="social-btn github">
+                                <i class="fab fa-github"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Register Form -->
+                <div class="form-panel" id="registerPanel">
+                    <h3>Yangi hisob yaratish</h3>
+                    <p class="form-subtitle">Bir necha daqiqada ro'yxatdan o'ting</p>
+                    
+                    <form id="registerForm">
+                        <div class="input-row">
+                            <div class="input-group half">
+                                <div class="input-icon">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <input type="text" id="regFirstName" placeholder="Ism" required>
+                            </div>
+                            <div class="input-group half">
+                                <div class="input-icon">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <input type="text" id="regLastName" placeholder="Familiya" required>
+                            </div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <div class="input-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <input type="email" id="regEmail" placeholder="Email manzil" required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <div class="input-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <input type="tel" id="regPhone" placeholder="Telefon raqam">
+                        </div>
+                        
+                        <div class="input-group">
+                            <div class="input-icon">
+                                <i class="fas fa-user-tag"></i>
+                            </div>
+                            <input type="text" id="regUsername" placeholder="Username" required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <div class="input-icon">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <input type="password" id="regPassword" placeholder="Parol" required>
+                            <button type="button" class="toggle-password" onclick="togglePassword('regPassword')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="input-group">
+                            <div class="input-icon">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <input type="password" id="regConfirmPassword" placeholder="Parolni tasdiqlang" required>
+                            <button type="button" class="toggle-password" onclick="togglePassword('regConfirmPassword')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="form-options">
+                            <label class="checkbox">
+                                <input type="checkbox" id="termsCheckbox" required>
+                                <span class="checkmark"></span>
+                                <span class="terms-text">Men <a href="#">foydalanish shartlari</a> va <a href="#">maxfiylik siyosatiga</a> roziman</span>
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">
+                            <span>Ro'yxatdan o'tish</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Forgot Password Form -->
+                <div class="form-panel" id="forgotPanel">
+                    <h3>Parolni tiklash</h3>
+                    <p class="form-subtitle">Email manzilingizni kiriting, biz sizga parolni tiklash havolasini yuboramiz</p>
+                    
+                    <form id="forgotForm">
+                        <div class="input-group">
+                            <div class="input-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <input type="email" id="forgotEmail" placeholder="Email manzilingiz" required>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">
+                            <span>Havola yuborish</span>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                    
+                    <div class="back-to-login">
+                        <a href="#" onclick="switchTab('login')">
+                            <i class="fas fa-arrow-left"></i> Kirish sahifasiga qaytish
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
